@@ -15,6 +15,9 @@ only) and runs `hosh-deploy deploy blueprincedraw vX.Y.Z`. The box pulls the ima
 `POST_DEPLOY` inside the container (`deploy/hosh-deploy.conf`) and **rolls back by itself** if any
 check fails (the workflow then goes red). Nothing from the repo runs on the host.
 
+- Actions → release runs from `main` only, and each version is released once: a version whose tag
+  already exists on another commit is refused before anything is built or pushed (the next fix is the
+  next version). A re-run on the tag's own commit is allowed (`.github/release/version.sh`).
 - Redeploy / roll forward / back: Actions → **deploy** → `vX.Y.Z`, `rollback` or `status`.
 - On the box: `sudo hosh-deploy deploy blueprincedraw vX.Y.Z`, `sudo hosh-deploy rollback blueprincedraw`,
   `sudo hosh-deploy status blueprincedraw`. Log: `/var/log/hosh-deploy.log`.
